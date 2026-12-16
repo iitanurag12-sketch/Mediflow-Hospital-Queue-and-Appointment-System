@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mediflow - Hospital Queue and Appointment System">
+  <title>Mediflow | Smart Hospital OPD</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-glow"></div>
+  <header class="navbar">
+    <a class="brand" href="#"><span class="brand-icon">+</span><span>Medi<span class="teal">Flow</span></span></a>
+    <nav><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#doctors">Doctors</a><a class="nav-link" href="#book">Book Slot</a></nav>
+    <div class="nav-actions"><button class="btn btn-light" id="loginBtn">Login</button><button class="btn btn-primary" id="registerBtn">Register</button></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> Next-Gen Smart Hospital OPD</div>
+        <h1>Skip the waiting room. <span>Track your turn live.</span></h1>
+        <p class="hero-description">Book verified specialists, receive real-time digital queue tokens, and arrive precisely when the doctor is ready for you. Zero waiting room stress.</p>
+        <div class="hero-buttons"><a class="btn btn-primary btn-large" href="#book">Book Instant Appointment</a><a class="btn btn-outline btn-large" href="#doctors">Explore Specialists</a></div>
+        <form class="search-bar" id="doctorSearch"><input id="searchInput" type="search" placeholder="Search doctor, cardiology, neurology..."><button class="btn btn-primary" type="submit">Search</button></form>
+      </div>
+      <div class="tracker-card">
+        <div class="tracker-title"><span class="clock">⏱</span><h3>Live Token Tracker</h3></div>
+        <p>Hold an active queue token? Enter it below for instant live status:</p>
+        <form class="track-form" id="trackForm"><input id="tokenInput" placeholder="e.g. CARD-03, ORTH-01" required><button class="btn btn-primary" type="submit">Track</button></form>
+        <div id="trackResult" class="track-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap" id="stats">
+      <article class="stat-card"><div class="stat-icon mint">♧</div><div><strong id="doctorCount">8</strong><span>Verified Doctors</span></div></article>
+      <article class="stat-card"><div class="stat-icon violet">▦</div><div><strong id="patientCount">1,250+</strong><span>Happy Patients</span></div></article>
+      <article class="stat-card"><div class="stat-icon amber">ϟ</div><div><strong id="waitCount">15m</strong><span>Average Wait Time</span></div></article>
+      <article class="stat-card"><div class="stat-icon gold">★</div><div><strong id="ratingCount">4.9 / 5</strong><span>Patient Satisfaction</span></div></article>
+    </section>
+
+    <section class="content-section section-wrap" id="doctors">
+      <div class="section-heading"><div><span class="section-kicker">OUR SPECIALISTS</span><h2>Meet your care team</h2><p>Experienced doctors, focused on getting you better.</p></div><a href="#book" class="text-link">Book an appointment <span>↗</span></a></div>
+      <div class="doctor-grid" id="doctorGrid"></div>
+    </section>
+
+    <section class="booking-section" id="book"><div class="section-wrap booking-layout">
+      <div><span class="section-kicker">QUICK & EASY</span><h2>Your health deserves<br><span>less waiting.</span></h2><p>Choose a specialist and a convenient time. Your digital queue token is generated instantly.</p><div class="booking-benefit"><span>✓</span> No long queues or paperwork</div><div class="booking-benefit"><span>✓</span> Live token status updates</div><div class="booking-benefit"><span>✓</span> Verified medical specialists</div></div>
+      <form class="booking-card" id="bookingForm"><h3>Book your appointment</h3><p class="form-subtitle">Fill in your details to reserve a slot.</p>
+        <label>Patient name<input name="patient" placeholder="Enter full name" required></label>
+        <label>Email address<input name="email" type="email" placeholder="you@example.com"></label>
+        <label>Phone number<input name="phone" type="tel" placeholder="+91 98765 43210"></label>
+        <label>Select doctor<select name="doctorId" id="doctorSelect" required><option value="">Choose a specialist</option></select></label>
+        <div class="form-row"><label>Appointment date<input name="date" type="date" id="appointmentDate" required></label><label>Time slot<select name="time" required><option value="">Select time</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>14:00</option><option>15:00</option></select></label></div>
+        <button class="btn btn-primary btn-full" type="submit">Confirm Appointment <span>→</span></button><div id="bookingMessage" class="form-message"></div>
+      </form>
+    </div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-icon">+</span><span>Medi<span class="teal">Flow</span></span></a><p>Smarter queues. Better care. Healthier lives.</p><span>© 2026 Mediflow Hospital Queue & Appointment System</span></footer>
+
+  <div class="modal-backdrop" id="authModal"><div class="modal"><button class="modal-close" id="modalClose">×</button><span class="section-kicker">WELCOME TO MEDIFLOW</span><h2 id="modalTitle">Login to your account</h2><p id="modalSubtitle">Manage your appointments with ease.</p><form id="authForm"><label id="nameField" class="hidden">Full name<input name="name" placeholder="Your name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="4" placeholder="Enter password"></label><button class="btn btn-primary btn-full" id="authSubmit">Login</button><div id="authMessage" class="form-message"></div></form><button class="switch-auth" id="switchAuth">New here? Create an account</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body></html>

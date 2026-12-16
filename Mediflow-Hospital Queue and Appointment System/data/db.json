@@ -1,0 +1,29 @@
+{
+  "users": [],
+  "appointments": [
+    {
+      "id": "apt-demo-1",
+      "token": "CARD-03",
+      "patient": "Demo Patient",
+      "doctorId": 1,
+      "doctor": "Dr. Aditi Sharma",
+      "department": "Cardiology",
+      "date": "2026-12-16",
+      "time": "10:30",
+      "status": "Waiting",
+      "createdAt": "2026-12-16T13:11:49.654Z"
+    },
+    {
+      "id": "apt-demo-2",
+      "token": "ORTH-01",
+      "patient": "Demo Patient",
+      "doctorId": 2,
+      "doctor": "Dr. Rohan Verma",
+      "department": "Orthopedics",
+      "date": "2026-12-16",
+      "time": "11:00",
+      "status": "In consultation",
+      "createdAt": "2026-12-16T13:11:49.654Z"
+    }
+  ]
+}
